@@ -4,19 +4,6 @@
 ** File description:
 ** my_revstr.c
 */
-
-#include <unistd.h>
-
-int my_strlen2(char const *str)
-{
-    int a = 0;
-
-    while (str[a] != '\0') {
-        a++;
-    }
-    return (a);
-}
-
 char *my_revstr(char *str)
 {
     char lettre;
@@ -24,7 +11,7 @@ char *my_revstr(char *str)
     int fin;
 
     debut = 0;
-    fin = my_strlen2(str) - 1;
+    fin = my_strlen(str) - 1;
     while (debut < fin) {
         lettre = str[debut];
         str[debut] = str[fin];

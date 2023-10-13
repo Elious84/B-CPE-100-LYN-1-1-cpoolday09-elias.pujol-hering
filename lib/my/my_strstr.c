@@ -4,23 +4,13 @@
 ** File description:
 ** my_strstr.c
 */
-int my_strlen_strstr(char const *str)
-{
-    int a = 0;
-
-    while (str[a] != '\0') {
-        a++;
-    }
-    return (a);
-}
-
 
 char *my_strstr(char *str, char const *to_find)
 {
     int fin;
     char *dest;
-    int len_to_find = my_strlen_strstr(to_find);
-    int len_str = my_strlen_strstr(str);
+    int len_to_find = my_strlen(to_find);
+    int len_str = my_strlen(str);
 
     if (str[0] == '\0' || len_to_find > len_str)
         return (0);

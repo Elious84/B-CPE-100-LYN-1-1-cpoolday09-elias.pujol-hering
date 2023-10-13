@@ -10,22 +10,18 @@
 
 struct info_param *my_params_to_array(int ac, char **av)
 {
-    int i = 0;
-    struct info_param **info;
-    info = malloc(sizeof(struct info_param*) + 1);
+    struct info_param *table;
+    char *str;
 
-    if (info == 0){
-        return (0);
+    table = malloc(sizeof(struct info_param));
+    table -> length = ac;
+    table -> str = malloc(sizeof(struct info_param) * (ac - 1));
+    table -> copy = malloc(sizeof(struct info_param) * (ac - 1));
+    for (int i = 0; i < ac; i++) {
+        table -> str[i] = av[i];
+        table -> copy[i] = my_strdup(av[i]);
+    *str = concat_array(ac, av);
     }
-
-    while (i < ac){
-        info[i] = malloc(sizeof(struct info_param));
-        info[i]->length = my_strlen(av[i]);
-        info[i]->str = av[i];
-        info[i]->copy = my_strcpy(av[i]);
-        info[i]->word_array = my_str_to_word_array(av[i]);
-        i = i + 1;
-    }
-    info[i] = 0;
-    return (*info);
+    table -> word_array = my_show_word_array(str);
+    return (table);
 }

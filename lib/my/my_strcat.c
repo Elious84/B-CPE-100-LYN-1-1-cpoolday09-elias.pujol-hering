@@ -4,23 +4,13 @@
 ** File description:
 ** my_strcat.c
 */
-int my_strlen_strcat(char const *str)
-{
-    int a = 0;
-
-    while (str[a] != '\0') {
-        a++;
-    }
-    return (a);
-}
-
 char *my_strcat(char *dest, char *src)
 {
     int i;
     int j;
 
     j = 0;
-    i = my_strlen_strcat(dest);
+    i = my_strlen(dest);
     while (src[j] != '\0') {
         dest[i++] = src[j++];
     }
