@@ -26,6 +26,6 @@ struct info_param *my_params_to_array(int ac, char **av)
         info[i]->word_array = my_str_to_word_array(av[i]);
         i = i + 1;
     }
-    table[i] = 0;
+    info[i] = 0;
     return (*info);
 }
