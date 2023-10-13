@@ -2,26 +2,26 @@
 ** EPITECH PROJECT, 2023
 ** B-CPE-100-LYN-1-1-cpoolday09-elias.pujol-hering
 ** File description:
-** my_params_to_array.c
+** my_params_array.c
 */
-
 #include <stdlib.h>
 #include "include/my.h"
-
 struct info_param *my_params_to_array(int ac, char **av)
 {
-    struct info_param *table;
-    char *str;
+    struct info_param **info;
 
-    table = malloc(sizeof(struct info_param));
-    table -> length = ac;
-    table -> str = malloc(sizeof(struct info_param) * (ac - 1));
-    table -> copy = malloc(sizeof(struct info_param) * (ac - 1));
-    for (int i = 0; i < ac; i++) {
-        table -> str[i] = av[i];
-        table -> copy[i] = my_strdup(av[i]);
-    *str = concat_array(ac, av);
+    info = malloc(sizeof(struct info_param*) + 1);
+    if (info == 0){
+        return (0);
     }
-    table -> word_array = my_show_word_array(str);
-    return (table);
+    for (int i = 0; i < ac; i++) {
+        info[i] = malloc(sizeof(struct info_param));
+        info[i]->length = my_strlen(av[i]);
+        info[i]->str = av[i];
+        info[i]->copy = my_strcpy(av[i]);
+        info[i]->word_array = my_str_to_word_array(av[i]);
+        i = i + 1;
+    }
+    info[ac] = 0;
+    return (*info);
 }
