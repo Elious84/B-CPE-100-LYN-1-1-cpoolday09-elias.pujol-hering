@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2023
-** Delivery
+** dkd
 ** File description:
-** my
+** dkdkd
 */
 
 #ifndef MY_H_
@@ -38,5 +38,14 @@ int my_showstr(char const *str);
 int my_showmem(char const *str, int size);
 char *my_strcat(char *dest, char const *src);
 char *my_strncat(char *dest, char const *src, int nb);
+int my_show_word_array(char *const *tab);
+char *my_strdup(char const *src);
+
+struct info_param {
+    int length;
+    char *str;
+    char *copy;
+    char **word_array ;
+};
 
 #endif /* !MY_H_ */

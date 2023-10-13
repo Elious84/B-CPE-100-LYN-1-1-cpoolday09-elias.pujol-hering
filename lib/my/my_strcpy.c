@@ -5,16 +5,6 @@
 ** my_strcpy.c
 */
 
-int my_strlen_strcpy(char const *src)
-{
-    int a = 0;
-
-    while (src[a] != '\0') {
-        a++;
-    }
-    return (a);
-}
-
 char *my_strcpy( char *dest , char const *src)
 {
     int lettre = 0;
@@ -22,7 +12,7 @@ char *my_strcpy( char *dest , char const *src)
     int fin;
 
     debut = 0;
-    fin = my_strlen_strcpy(src);
+    fin = my_strlen(src);
     while (debut < fin) {
         dest[lettre] = src[lettre];
         lettre = lettre + 1;

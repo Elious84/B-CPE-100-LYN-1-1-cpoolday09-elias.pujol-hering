@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "string_view": "c",
+        "string": "c",
+        "my.h": "c"
+    }
+}
