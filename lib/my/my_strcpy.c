@@ -5,6 +5,16 @@
 ** my_strcpy.c
 */
 
+int my_strlen_strcpy(char const *str)
+{
+    int a = 0;
+
+    while (str[a] != '\0') {
+        a++;
+    }
+    return (a);
+}
+
 char *my_strcpy( char *dest , char const *src)
 {
     int lettre = 0;

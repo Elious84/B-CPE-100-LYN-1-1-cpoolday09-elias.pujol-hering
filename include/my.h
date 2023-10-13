@@ -40,6 +40,13 @@ char *my_strcat(char *dest, char const *src);
 char *my_strncat(char *dest, char const *src, int nb);
 int my_show_word_array(char *const *tab);
 char *my_strdup(char const *src);
+int my_is_prime2(int nb);
+int my_strlen2(char const *str);
+int my_strlen_strcat(char const *str);
+int my_strlen_strcpy(char const *str);
+int my_strlen_strdup(char const *str);
+char *my_strcpy_strdup( char *dest , char const *src);
+int my_strlen_strstr(char const *str);
 
 struct info_param {
     int length;
